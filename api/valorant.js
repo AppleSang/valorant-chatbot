@@ -17,7 +17,7 @@ export default async function handler(req, res) {
     const data = await response.json();
 
     if (data.status !== 200 || !data.data) {
-      res.status(400).send('Không lấy được dữ liệu MMR');
+      res.status(400).send('Không lấy được dữ liệu');
       return;
     }
 
