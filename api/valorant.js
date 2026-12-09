@@ -4,13 +4,19 @@ const COOLDOWN_MS = 30 * 1000;
 
 export default async function handler(req, res) {
   const apiKey = process.env.VALORANT_API_KEY;
-  const name = req.query.id || req.query.name || 'á đù ăng Seng';
-  const tag = req.query.tag || 'CKG';
+  const name = req.query.id;
+  const tag = req.query.tag;
   const region = req.query.region || 'ap';
   const platform = req.query.platform || 'pc';
 
   if (!apiKey) {
     res.status(500).send('Thiếu VALORANT_API_KEY trong env');
+    return;
+  }
+
+  if (!name || !tag) {
+    res.setHeader('Content-Type', 'text/plain; charset=utf-8');
+    res.status(400).send('Vui lòng request theo dạng: https://valorant-chatbot.vercel.app/?id=<tên người chơi>&tag=<tag>');
     return;
   }
 
