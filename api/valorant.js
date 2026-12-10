@@ -5,7 +5,8 @@ const COOLDOWN_MS = 30 * 1000;
 export default async function handler(req, res) {
   const apiKey = process.env.VALORANT_API_KEY;
   const name = req.query.id;
-  const tag = req.query.tag;
+  const rawTag = req.query.tag;
+  const tag = rawTag ? String(rawTag).trim().replace(/^#/, '') : '';
   const region = req.query.region || 'ap';
   const platform = req.query.platform || 'pc';
 
